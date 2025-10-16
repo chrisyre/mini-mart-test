@@ -1,0 +1,38 @@
+<?php
+// === GKash Test Credentials (replace with your real ones) ===
+$merchantId = "YOUR_MERCHANT_ID";
+$merchantKey = "YOUR_SECRET_KEY"; // from GKash portal
+$orderId = "ORDER" . time(); // unique order id
+$amount = "50.00";
+$currency = "MYR";
+$callbackUrl = "http://localhost/dashboard/GKASH/callback.php";
+
+// === Step 1: Generate signature ===
+// Usually GKash requires: md5(merchantId + merchantKey + orderId + amount + currency)
+$signatureString = $merchantId . $merchantKey . $orderId . $amount . $currency;
+$signature = md5($signatureString);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GKash Payment</title>
+</head>
+<body>
+  <h2>GKash Payment Form</h2>
+  <form method="POST" action="https://sandbox.gkash.my/payment">
+    <input type="hidden" name="merchant_id" value="<?php echo $merchantId; ?>">
+    <input type="hidden" name="order_id" value="<?php echo $orderId; ?>">
+    <input type="hidden" name="amount" value="<?php echo $amount; ?>">
+    <input type="hidden" name="currency" value="<?php echo $currency; ?>">
+    <input type="hidden" name="callback_url" value="<?php echo $callbackUrl; ?>">
+    <input type="hidden" name="signature" value="<?php echo $signature; ?>">
+
+    <p>Order ID: <?php echo $orderId; ?></p>
+    <p>Amount: RM<?php echo $amount; ?></p>
+
+    <button type="submit">Pay with GKash</button>
+  </form>
+</body>
+</html>
